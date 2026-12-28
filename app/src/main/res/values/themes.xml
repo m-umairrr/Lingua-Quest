@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light theme enforced for consistent educational branding -->
+    <style name="Base.Theme.LinguaQuest" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_indigo</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/secondary_purple_soft</item>
+        <item name="colorOnPrimaryContainer">@color/primary_indigo</item>
+
+        <item name="colorSecondary">@color/secondary_purple</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/accent_cyan_soft</item>
+        <item name="colorOnSecondaryContainer">@color/accent_cyan_dark</item>
+
+        <item name="colorTertiary">@color/accent_cyan</item>
+        <item name="colorError">@color/error_red</item>
+        <item name="android:colorBackground">@color/bg_lavender</item>
+        <item name="colorSurface">@color/surface_white</item>
+        <item name="colorOnSurface">@color/text_navy</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowBackground">@color/bg_lavender</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="Theme.LinguaQuest" parent="Base.Theme.LinguaQuest" />
+
+    <!-- Splash screen theme with dark gradient status bar -->
+    <style name="Theme.LinguaQuest.Splash" parent="Theme.LinguaQuest">
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
+    </style>
+
+    <!-- Gradient Hero / Header screens keep light status bar icons -->
+    <style name="Theme.LinguaQuest.DarkHeader" parent="Theme.LinguaQuest">
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+
+    <!-- TextInputLayout rounded outline style -->
+    <style name="Widget.LinguaQuest.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxBackgroundColor">@color/surface_white</item>
+        <item name="boxStrokeColor">@color/primary_indigo_light</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/primary_indigo</item>
+        <item name="startIconTint">@color/primary_indigo_light</item>
+    </style>
+</resources>

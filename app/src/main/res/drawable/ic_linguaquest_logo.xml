@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- Open Book Left Page -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,25 C28,22 20,22 14,24 L14,49 C20,47 28,47 34,50 Z" />
+    <!-- Open Book Right Page -->
+    <path
+        android:fillColor="#E0E7FF"
+        android:pathData="M38,25 C44,22 52,22 58,24 L58,49 C52,47 44,47 38,50 Z" />
+    <!-- Book Spine Accent -->
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M34,25 L38,25 L38,51 C36.6,50 35.4,50 34,51 Z" />
+    <!-- Text lines on left page -->
+    <path
+        android:strokeColor="#6366F1"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M19,31 L29,31 M19,36 L29,36 M19,41 L26,41" />
+    <!-- Text lines on right page -->
+    <path
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M43,31 L53,31 M43,36 L53,36 M43,41 L50,41" />
+    <!-- Sparkle / AI Quest Star above book -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M36,7 L38.6,14.4 L46,17 L38.6,19.6 L36,27 L33.4,19.6 L26,17 L33.4,14.4 Z" />
+    <!-- Small secondary sparkle -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M51,10 L52.2,13.3 L55.5,14.5 L52.2,15.7 L51,19 L49.8,15.7 L46.5,14.5 L49.8,13.3 Z" />
+</vector>

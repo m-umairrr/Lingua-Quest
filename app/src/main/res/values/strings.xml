@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LinguaQuest</string>
+    <string name="app_tagline">Learn Words. Master Language.</string>
+    <string name="app_subtitle">AI-Powered Vocabulary Mastery</string>
+
+    <!-- Auth Strings -->
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to continue your vocabulary journey</string>
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_name">Full name</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_google_signin">Continue with Google</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="no_account_prompt">Don\'t have an account?</string>
+    <string name="register_link">Create Account</string>
+    <string name="or_divider">OR</string>
+
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join LinguaQuest and master new words daily</string>
+    <string name="btn_register">Sign Up</string>
+    <string name="have_account_prompt">Already have an account?</string>
+    <string name="login_link">Sign In</string>
+
+    <!-- Home Strings -->
+    <string name="welcome_prefix">Welcome back,</string>
+    <string name="home_hero_title">Ready to level up your vocabulary?</string>
+    <string name="home_hero_subtitle">10 curated words per session with Urdu translation &amp; AI coaching.</string>
+    <string name="btn_start_quiz">Start Quiz</string>
+    <string name="stat_quizzes">Quizzes</string>
+    <string name="stat_best">Best Score</string>
+    <string name="stat_average">Average</string>
+    <string name="section_quick_actions">Quick Actions</string>
+    <string name="btn_view_history">Quiz History</string>
+    <string name="btn_logout">Logout</string>
+    <string name="section_recent_attempts">Recent Attempts</string>
+    <string name="see_all">See All</string>
+
+    <!-- Quiz Strings -->
+    <string name="quiz_loading">Loading vocabulary quest…</string>
+    <string name="question_progress_format">Question %1$d of %2$d</string>
+    <string name="quiz_prompt">Choose the best meaning for this word:</string>
+    <string name="btn_translate_urdu">Translate to Urdu</string>
+    <string name="btn_next">Next Question</string>
+    <string name="btn_finish_quiz">Finish Quiz</string>
+    <string name="translating_status">Preparing Urdu translation…</string>
+    <string name="urdu_label">Urdu Translation</string>
+
+    <!-- Result Strings -->
+    <string name="result_title">Quiz Complete!</string>
+    <string name="result_history_title">Attempt Summary</string>
+    <string name="label_score">Score</string>
+    <string name="label_total">Total</string>
+    <string name="label_correct">Correct</string>
+    <string name="label_wrong">Wrong</string>
+    <string name="label_percentage">Percentage</string>
+    <string name="btn_ai_feedback">Get AI Study Feedback</string>
+    <string name="btn_try_again">Try Again</string>
+    <string name="btn_back_home">Back to Home</string>
+    <string name="ai_coach_title">AI Study Coach (Gemini)</string>
+    <string name="ai_loading_message">Gemini is crafting your personalized study tips…</string>
+    <string name="section_review_words">Words to Review</string>
+
+    <!-- History Strings -->
+    <string name="history_title">Quiz History</string>
+    <string name="history_subtitle">Review your past scores and saved AI feedback</string>
+    <string name="history_empty_title">No Quizzes Yet</string>
+    <string name="history_empty_message">Complete your first vocabulary quiz to track your progress and unlock AI Study Coach tips.</string>
+
+    <!-- Firebase Not Configured -->
+    <string name="firebase_not_configured">Firebase is not configured yet. Please place google-services.json inside the app/ folder and rebuild the project.</string>
+    <string name="no_internet_error">No internet connection detected. Please check your Wi-Fi or mobile data and try again.</string>
+</resources>

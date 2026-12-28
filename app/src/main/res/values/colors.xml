@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Brand Colors: Deep Indigo, Purple, Cyan -->
+    <color name="primary_indigo">#312E81</color>
+    <color name="primary_indigo_mid">#3730A3</color>
+    <color name="primary_indigo_light">#4338CA</color>
+    <color name="secondary_purple">#7C3AED</color>
+    <color name="secondary_purple_light">#8B5CF6</color>
+    <color name="secondary_purple_soft">#EDE9FE</color>
+    <color name="accent_cyan">#06B6D4</color>
+    <color name="accent_cyan_dark">#0891B2</color>
+    <color name="accent_cyan_soft">#ECFEFF</color>
+
+    <!-- Backgrounds & Surfaces (Light Lavender / White Theme) -->
+    <color name="bg_lavender">#F5F3FF</color>
+    <color name="bg_lavender_light">#FAF9FF</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="surface_tint">#F1EEFE</color>
+
+    <!-- Typography (Dark Navy Hierarchy) -->
+    <color name="text_navy">#0F172A</color>
+    <color name="text_indigo_dark">#1E1B4B</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="text_on_dark_muted">#E0E7FF</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_subtle">#E2E8F0</color>
+    <color name="border_lavender">#DDD6FE</color>
+    <color name="divider_soft">#EEF2FF</color>
+
+    <!-- Semantic Status Colors -->
+    <color name="success_green">#10B981</color>
+    <color name="success_dark">#059669</color>
+    <color name="success_soft">#ECFDF5</color>
+    <color name="error_red">#EF4444</color>
+    <color name="error_dark">#DC2626</color>
+    <color name="error_soft">#FEF2F2</color>
+    <color name="warning_amber">#F59E0B</color>
+    <color name="warning_dark">#D97706</color>
+    <color name="warning_soft">#FFFBEB</color>
+
+    <!-- Basic Colors -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+</resources>
