@@ -30,7 +30,6 @@ import androidx.credentials.exceptions.NoCredentialException;
 
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
-import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -253,7 +252,7 @@ public class LoginActivity extends AppCompatActivity {
                 GoogleIdTokenCredential googleToken =
                         GoogleIdTokenCredential.createFrom(credential.getData());
                 signInWithFirebaseGoogleToken(googleToken.getIdToken());
-            } catch (GoogleIdTokenParsingException e) {
+            } catch (Exception e) {
                 setGoogleLoading(false);
                 showErrorDialog("Google Sign-In Error", "Received an invalid Google ID token.");
             }
