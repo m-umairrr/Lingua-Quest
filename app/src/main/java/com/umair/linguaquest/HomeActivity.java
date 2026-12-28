@@ -26,6 +26,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import java.util.Calendar;
 import java.util.List;
 
 /**
@@ -37,10 +38,11 @@ public class HomeActivity extends AppCompatActivity {
     private static final String PREFS_NAME = "linguaquest_prefs";
     private static final String KEY_CACHED_NAME = "cached_user_name";
 
-    private TextView tvUserName, tvTotalQuizzes, tvBestScore, tvAvgScore;
+    private TextView tvGreetingLabel, tvUserName, tvTotalQuizzes, tvBestScore, tvAvgScore;
+    private TextView tvDailyWord, tvDailyMeaning, tvDailyCategory, tvDailyDifficulty;
     private ProgressBar homeProgress;
     private RecyclerView rvRecentAttempts;
-    private View cardEmptyRecent;
+    private View cardEmptyRecent, heroQuizCard, cardDailyWord;
     private HistoryAdapter recentAdapter;
 
     private FirebaseUser currentUser;
@@ -66,8 +68,10 @@ public class HomeActivity extends AppCompatActivity {
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         bindViews();
+        setupGreetingAndDailyWord();
         setupRecyclerView();
         setupListeners();
+        playDashboardEntrance();
 
         // Show cached or Firebase display name instantly before Firestore fetch completes
         String initialName = prefs.getString(KEY_CACHED_NAME, null);
@@ -92,13 +96,54 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void bindViews() {
+        tvGreetingLabel = findViewById(R.id.tvGreetingLabel);
         tvUserName = findViewById(R.id.tvUserName);
         tvTotalQuizzes = findViewById(R.id.tvTotalQuizzes);
         tvBestScore = findViewById(R.id.tvBestScore);
         tvAvgScore = findViewById(R.id.tvAvgScore);
+        tvDailyWord = findViewById(R.id.tvDailyWord);
+        tvDailyMeaning = findViewById(R.id.tvDailyMeaning);
+        tvDailyCategory = findViewById(R.id.tvDailyCategory);
+        tvDailyDifficulty = findViewById(R.id.tvDailyDifficulty);
         homeProgress = findViewById(R.id.homeProgress);
         rvRecentAttempts = findViewById(R.id.rvRecentAttempts);
         cardEmptyRecent = findViewById(R.id.cardEmptyRecent);
+        heroQuizCard = findViewById(R.id.heroQuizCard);
+        cardDailyWord = findViewById(R.id.cardDailyWord);
+    }
+
+    private void setupGreetingAndDailyWord() {
+        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        if (hour < 12) {
+            tvGreetingLabel.setText("Good morning,");
+        } else if (hour < 17) {
+            tvGreetingLabel.setText("Good afternoon,");
+        } else {
+            tvGreetingLabel.setText("Good evening,");
+        }
+
+        Question daily = QuestionBank.getDailyWord();
+        tvDailyWord.setText(daily.getWord());
+        tvDailyMeaning.setText(daily.getMeaning());
+        tvDailyCategory.setText(daily.getCategory());
+        tvDailyDifficulty.setText(daily.getDifficulty());
+    }
+
+    private void playDashboardEntrance() {
+        View[] views = {heroQuizCard, cardDailyWord};
+        for (int i = 0; i < views.length; i++) {
+            View v = views[i];
+            if (v != null) {
+                v.setAlpha(0f);
+                v.setTranslationY(24f);
+                v.animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setStartDelay(80L * i)
+                        .setDuration(380)
+                        .start();
+            }
+        }
     }
 
     private void setupRecyclerView() {

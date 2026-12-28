@@ -97,6 +97,30 @@
   },
   {
     "questionId": "q09",
+    "word": "Cautious",
+    "meaning": "Careful to avoid potential problems or dangers.",
+    "optionA": "Reckless",
+    "optionB": "Careful",
+    "optionC": "Rushed",
+    "optionD": "Bold",
+    "correctAnswer": "Careful",
+    "category": "Daily Life",
+    "difficulty": "Easy"
+  },
+  {
+    "questionId": "q10",
+    "word": "Vivid",
+    "meaning": "Producing powerful feelings or strong, clear images in the mind.",
+    "optionA": "Dull",
+    "optionB": "Blurry",
+    "optionC": "Bright and clear",
+    "optionD": "Faint",
+    "correctAnswer": "Bright and clear",
+    "category": "Literature",
+    "difficulty": "Easy"
+  },
+  {
+    "questionId": "q11",
     "word": "Resilient",
     "meaning": "Able to recover quickly from difficulties or setbacks.",
     "optionA": "Adaptable and strong",
@@ -108,7 +132,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q10",
+    "questionId": "q12",
     "word": "Ambiguous",
     "meaning": "Open to more than one interpretation; unclear.",
     "optionA": "Precise",
@@ -120,7 +144,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q11",
+    "questionId": "q13",
     "word": "Eloquent",
     "meaning": "Fluent, persuasive, and expressive in speaking or writing.",
     "optionA": "Awkward",
@@ -132,7 +156,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q12",
+    "questionId": "q14",
     "word": "Pragmatic",
     "meaning": "Dealing with things sensibly and realistically.",
     "optionA": "Practical",
@@ -144,7 +168,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q13",
+    "questionId": "q15",
     "word": "Innovative",
     "meaning": "Featuring new methods; advanced and original.",
     "optionA": "Outdated",
@@ -156,7 +180,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q14",
+    "questionId": "q16",
     "word": "Inevitable",
     "meaning": "Certain to happen; impossible to avoid.",
     "optionA": "Unavoidable",
@@ -168,7 +192,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q15",
+    "questionId": "q17",
     "word": "Scrutinize",
     "meaning": "To examine or inspect closely and thoroughly.",
     "optionA": "Ignore",
@@ -180,7 +204,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q16",
+    "questionId": "q18",
     "word": "Versatile",
     "meaning": "Able to adapt or be adapted to many different functions.",
     "optionA": "Limited",
@@ -192,7 +216,7 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q17",
+    "questionId": "q19",
     "word": "Meticulous",
     "meaning": "Showing great attention to detail; very careful and precise.",
     "optionA": "Careless",
@@ -204,7 +228,19 @@
     "difficulty": "Medium"
   },
   {
-    "questionId": "q18",
+    "questionId": "q20",
+    "word": "Empathy",
+    "meaning": "The ability to understand and share the feelings of another.",
+    "optionA": "Indifference",
+    "optionB": "Understanding others' feelings",
+    "optionC": "Anger",
+    "optionD": "Competition",
+    "correctAnswer": "Understanding others' feelings",
+    "category": "Psychology",
+    "difficulty": "Medium"
+  },
+  {
+    "questionId": "q21",
     "word": "Ephemeral",
     "meaning": "Lasting for a very short time.",
     "optionA": "Permanent",
@@ -216,7 +252,7 @@
     "difficulty": "Hard"
   },
   {
-    "questionId": "q19",
+    "questionId": "q22",
     "word": "Ubiquitous",
     "meaning": "Present, appearing, or found everywhere.",
     "optionA": "Scarce",
@@ -228,7 +264,7 @@
     "difficulty": "Hard"
   },
   {
-    "questionId": "q20",
+    "questionId": "q23",
     "word": "Mitigate",
     "meaning": "To make something less severe, serious, or painful.",
     "optionA": "Worsen",
@@ -240,7 +276,7 @@
     "difficulty": "Hard"
   },
   {
-    "questionId": "q21",
+    "questionId": "q24",
     "word": "Candid",
     "meaning": "Truthful and straightforward; frank.",
     "optionA": "Secretive",
@@ -252,7 +288,7 @@
     "difficulty": "Hard"
   },
   {
-    "questionId": "q22",
+    "questionId": "q25",
     "word": "Alleviate",
     "meaning": "To make suffering, deficiency, or a problem less severe.",
     "optionA": "Relieve",
@@ -264,7 +300,7 @@
     "difficulty": "Hard"
   },
   {
-    "questionId": "q23",
+    "questionId": "q26",
     "word": "Benevolent",
     "meaning": "Well-meaning and kindly.",
     "optionA": "Cruel",
@@ -276,7 +312,7 @@
     "difficulty": "Hard"
   },
   {
-    "questionId": "q24",
+    "questionId": "q27",
     "word": "Aesthetic",
     "meaning": "Concerned with beauty or the appreciation of beauty.",
     "optionA": "Visually pleasing",
@@ -288,7 +324,7 @@
     "difficulty": "Hard"
   },
   {
-    "questionId": "q25",
+    "questionId": "q28",
     "word": "Tenacious",
     "meaning": "Holding firmly to something; persistent and determined.",
     "optionA": "Quitting easily",
@@ -297,6 +333,30 @@
     "optionD": "Passive",
     "correctAnswer": "Persistent",
     "category": "Psychology",
+    "difficulty": "Hard"
+  },
+  {
+    "questionId": "q29",
+    "word": "Lucid",
+    "meaning": "Expressed clearly and easy to understand.",
+    "optionA": "Confusing",
+    "optionB": "Clear and coherent",
+    "optionC": "Hidden",
+    "optionD": "Silent",
+    "correctAnswer": "Clear and coherent",
+    "category": "Academic",
+    "difficulty": "Hard"
+  },
+  {
+    "questionId": "q30",
+    "word": "Paradigm",
+    "meaning": "A typical example, pattern, or model of something.",
+    "optionA": "Mistake",
+    "optionB": "Model or pattern",
+    "optionC": "Contradiction",
+    "optionD": "Obstacle",
+    "correctAnswer": "Model or pattern",
+    "category": "Science",
     "difficulty": "Hard"
   }
 ]

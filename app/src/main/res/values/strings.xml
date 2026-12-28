@@ -44,7 +44,10 @@
     <string name="quiz_prompt">Choose the best meaning for this word:</string>
     <string name="btn_translate_urdu">Translate to Urdu</string>
     <string name="btn_next">Next Question</string>
-    <string name="btn_finish_quiz">Finish Quiz</string>
+    <string name="btn_check_answer">Check Answer</string>
+    <string name="btn_finish_quiz">View Results</string>
+    <string name="btn_seed_questions">Upload 30 Questions</string>
+    <string name="daily_word_label">WORD OF THE DAY</string>
     <string name="translating_status">Preparing Urdu translation…</string>
     <string name="urdu_label">Urdu Translation</string>
 

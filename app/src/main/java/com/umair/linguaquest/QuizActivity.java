@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -44,15 +45,17 @@ public class QuizActivity extends AppCompatActivity {
     private static final String STATE_WRONG = "state_wrong";
     private static final String STATE_SCORE = "state_score";
     private static final String STATE_SELECTED = "state_selected";
+    private static final String STATE_ANSWER_CHECKED = "state_answer_checked";
     private static final String STATE_WRONG_WORDS = "state_wrong_words";
 
     // Views
     private TextView tvQuestionProgress, tvLiveScore, tvCategoryBadge, tvDifficultyBadge;
     private TextView tvWord, tvTranslateBtnText, tvUrduTranslation, tvNextBtnText;
-    private TextView tvQuizErrorTitle, tvQuizErrorMessage;
+    private TextView tvQuizErrorTitle, tvQuizErrorMessage, tvFeedbackTitle, tvFeedbackMeaning, tvSeedBtnText;
+    private ImageView ivFeedbackIcon;
     private LinearProgressIndicator quizProgressBar;
     private View quizContentScroll, quizBottomBar, quizLoadingLayout, quizErrorLayout;
-    private View urduTranslationBox, btnTranslateUrdu, btnNextQuestion;
+    private View urduTranslationBox, btnTranslateUrdu, btnNextQuestion, feedbackBanner, wordCard, btnSeedQuestions;
     private ProgressBar translateProgress;
 
     private LinearLayout[] optionCards;
@@ -67,8 +70,10 @@ public class QuizActivity extends AppCompatActivity {
     private int wrongAnswers = 0;
     private int score = 0;
     private int selectedOptionIndex = -1; // -1 means no option selected yet
+    private boolean answerChecked = false; // Two-step Check Answer -> Next Question UX
     private boolean isTranslating = false;
     private boolean isFinishingQuiz = false;
+    private boolean isSeeding = false;
 
     // ML Kit English -> Urdu translator helper (reused across all questions)
     private TranslationHelper translationHelper;
@@ -108,6 +113,10 @@ public class QuizActivity extends AppCompatActivity {
         tvNextBtnText = findViewById(R.id.tvNextBtnText);
         tvQuizErrorTitle = findViewById(R.id.tvQuizErrorTitle);
         tvQuizErrorMessage = findViewById(R.id.tvQuizErrorMessage);
+        tvFeedbackTitle = findViewById(R.id.tvFeedbackTitle);
+        tvFeedbackMeaning = findViewById(R.id.tvFeedbackMeaning);
+        tvSeedBtnText = findViewById(R.id.tvSeedBtnText);
+        ivFeedbackIcon = findViewById(R.id.ivFeedbackIcon);
 
         quizProgressBar = findViewById(R.id.quizProgressBar);
         quizContentScroll = findViewById(R.id.quizContentScroll);
@@ -117,6 +126,9 @@ public class QuizActivity extends AppCompatActivity {
         urduTranslationBox = findViewById(R.id.urduTranslationBox);
         btnTranslateUrdu = findViewById(R.id.btnTranslateUrdu);
         btnNextQuestion = findViewById(R.id.btnNextQuestion);
+        feedbackBanner = findViewById(R.id.feedbackBanner);
+        wordCard = findViewById(R.id.wordCard);
+        btnSeedQuestions = findViewById(R.id.btnSeedQuestions);
         translateProgress = findViewById(R.id.translateProgress);
 
         optionCards = new LinearLayout[]{
@@ -142,6 +154,7 @@ public class QuizActivity extends AppCompatActivity {
     private void setupListeners() {
         findViewById(R.id.btnQuizBack).setOnClickListener(v -> showExitConfirmation());
         findViewById(R.id.btnRetryQuiz).setOnClickListener(v -> loadQuestionsFromFirestore());
+        btnSeedQuestions.setOnClickListener(v -> seedSampleQuestionsToFirestore());
 
         // Quiz option selection listeners
         for (int i = 0; i < optionCards.length; i++) {
@@ -187,11 +200,7 @@ public class QuizActivity extends AppCompatActivity {
             @Override
             public void onSuccess(List<Question> fetchedQuestions) {
                 if (fetchedQuestions == null || fetchedQuestions.isEmpty()) {
-                    showErrorState(
-                            "No Questions Found",
-                            "Your Firestore 'questions' collection is currently empty. " +
-                                    "Import the sample vocabulary questions from firestore/sample_questions.json into Firebase Console."
-                    );
+                    showEmptyFirestoreState();
                     return;
                 }
 
@@ -205,6 +214,7 @@ public class QuizActivity extends AppCompatActivity {
                 wrongAnswers = 0;
                 score = 0;
                 selectedOptionIndex = -1;
+                answerChecked = false;
                 wronglyAnsweredWords.clear();
                 isFinishingQuiz = false;
 
@@ -245,19 +255,38 @@ public class QuizActivity extends AppCompatActivity {
             optionTexts[i].setText(options.get(i));
         }
 
-        // Hide Urdu translation box for the new question until user requests it
+        // Hide Urdu translation box and feedback banner for the new question
         urduTranslationBox.setVisibility(View.GONE);
         tvUrduTranslation.setText("");
         setTranslatingUi(false);
+        feedbackBanner.setVisibility(View.GONE);
 
-        // Update Next / Finish label on last question
-        if (currentIndex == total - 1) {
+        // Update bottom button label based on check/next state
+        updateActionButtonLabel();
+
+        // Smooth entrance animation for each new question card
+        if (wordCard != null) {
+            wordCard.setAlpha(0f);
+            wordCard.setTranslationY(18f);
+            wordCard.animate().alpha(1f).translationY(0f).setDuration(260).start();
+        }
+
+        if (answerChecked) {
+            revealCheckedFeedback(q);
+        } else {
+            updateOptionSelectionVisuals();
+        }
+    }
+
+    private void updateActionButtonLabel() {
+        int total = quizQuestions.size();
+        if (!answerChecked) {
+            tvNextBtnText.setText(R.string.btn_check_answer);
+        } else if (currentIndex == total - 1) {
             tvNextBtnText.setText(R.string.btn_finish_quiz);
         } else {
             tvNextBtnText.setText(R.string.btn_next);
         }
-
-        updateOptionSelectionVisuals();
     }
 
     private void applyDifficultyBadge(String difficulty) {
@@ -276,6 +305,10 @@ public class QuizActivity extends AppCompatActivity {
     }
 
     private void selectOption(int index) {
+        // Lock selection once the answer has been checked
+        if (answerChecked) {
+            return;
+        }
         selectedOptionIndex = index;
         updateOptionSelectionVisuals();
     }
@@ -310,22 +343,38 @@ public class QuizActivity extends AppCompatActivity {
         }
 
         Question currentQuestion = quizQuestions.get(currentIndex);
-        String selectedText = currentQuestion.getOptions().get(selectedOptionIndex).trim();
-        String correctText = currentQuestion.getCorrectAnswer() != null
-                ? currentQuestion.getCorrectAnswer().trim()
-                : "";
 
-        if (isAnswerCorrect(selectedOptionIndex, selectedText, correctText)) {
-            correctAnswers++;
-            score++;
-        } else {
-            wrongAnswers++;
-            if (!TextUtils.isEmpty(currentQuestion.getWord())) {
-                wronglyAnsweredWords.add(currentQuestion.getWord());
+        // Step 1: Check answer & show instant visual + meaning feedback
+        if (!answerChecked) {
+            answerChecked = true;
+            String selectedText = currentQuestion.getOptions().get(selectedOptionIndex).trim();
+            String correctText = currentQuestion.getCorrectAnswer() != null
+                    ? currentQuestion.getCorrectAnswer().trim()
+                    : "";
+
+            boolean isCorrect = isAnswerCorrect(selectedOptionIndex, selectedText, correctText);
+            if (isCorrect) {
+                correctAnswers++;
+                score++;
+                tvLiveScore.setText(score + " pts");
+                tvLiveScore.animate().scaleX(1.18f).scaleY(1.18f).setDuration(140)
+                        .withEndAction(() -> tvLiveScore.animate().scaleX(1f).scaleY(1f).setDuration(140).start())
+                        .start();
+            } else {
+                wrongAnswers++;
+                if (!TextUtils.isEmpty(currentQuestion.getWord())) {
+                    wronglyAnsweredWords.add(currentQuestion.getWord());
+                }
             }
+
+            revealCheckedFeedback(currentQuestion);
+            updateActionButtonLabel();
+            return;
         }
 
+        // Step 2: Advance to the next question or finish the quiz
         selectedOptionIndex = -1;
+        answerChecked = false;
 
         if (currentIndex < quizQuestions.size() - 1) {
             currentIndex++;
@@ -334,6 +383,59 @@ public class QuizActivity extends AppCompatActivity {
             isFinishingQuiz = true;
             openResultActivity();
         }
+    }
+
+    private void revealCheckedFeedback(Question q) {
+        List<String> options = q.getOptions();
+        String correctText = q.getCorrectAnswer() != null ? q.getCorrectAnswer().trim() : "";
+
+        int correctIndex = -1;
+        for (int i = 0; i < 4; i++) {
+            if (isAnswerCorrect(i, options.get(i).trim(), correctText)) {
+                correctIndex = i;
+                break;
+            }
+        }
+
+        boolean userGotItRight = (selectedOptionIndex == correctIndex);
+
+        for (int i = 0; i < 4; i++) {
+            if (i == correctIndex) {
+                optionCards[i].setBackgroundResource(R.drawable.bg_option_correct);
+                optionBadges[i].setBackgroundResource(R.drawable.bg_circle_correct);
+                optionBadges[i].setTextColor(ContextCompat.getColor(this, R.color.white));
+                optionTexts[i].setTextColor(ContextCompat.getColor(this, R.color.success_dark));
+            } else if (i == selectedOptionIndex) {
+                optionCards[i].setBackgroundResource(R.drawable.bg_option_wrong);
+                optionBadges[i].setBackgroundResource(R.drawable.bg_circle_wrong);
+                optionBadges[i].setTextColor(ContextCompat.getColor(this, R.color.white));
+                optionTexts[i].setTextColor(ContextCompat.getColor(this, R.color.error_dark));
+            } else {
+                optionCards[i].setBackgroundResource(R.drawable.bg_option_default);
+                optionBadges[i].setBackgroundResource(R.drawable.bg_circle_soft);
+                optionBadges[i].setTextColor(ContextCompat.getColor(this, R.color.text_muted));
+                optionTexts[i].setTextColor(ContextCompat.getColor(this, R.color.text_muted));
+            }
+        }
+
+        String meaning = !TextUtils.isEmpty(q.getMeaning()) ? q.getMeaning() : correctText;
+        if (userGotItRight) {
+            feedbackBanner.setBackgroundResource(R.drawable.bg_feedback_correct);
+            ivFeedbackIcon.setImageResource(R.drawable.ic_check_circle);
+            tvFeedbackTitle.setText("Correct! Well done!");
+            tvFeedbackTitle.setTextColor(ContextCompat.getColor(this, R.color.success_dark));
+            tvFeedbackMeaning.setText(q.getWord() + ": " + meaning);
+        } else {
+            feedbackBanner.setBackgroundResource(R.drawable.bg_feedback_wrong);
+            ivFeedbackIcon.setImageResource(R.drawable.ic_error_circle);
+            tvFeedbackTitle.setText("Not quite — Answer: " + correctText);
+            tvFeedbackTitle.setTextColor(ContextCompat.getColor(this, R.color.error_dark));
+            tvFeedbackMeaning.setText(q.getWord() + ": " + meaning);
+        }
+
+        feedbackBanner.setVisibility(View.VISIBLE);
+        feedbackBanner.setAlpha(0f);
+        feedbackBanner.animate().alpha(1f).setDuration(220).start();
     }
 
     /**
@@ -431,8 +533,58 @@ public class QuizActivity extends AppCompatActivity {
         quizContentScroll.setVisibility(View.GONE);
         quizBottomBar.setVisibility(View.GONE);
         quizErrorLayout.setVisibility(View.VISIBLE);
+        btnSeedQuestions.setVisibility(View.GONE);
         tvQuizErrorTitle.setText(title);
         tvQuizErrorMessage.setText(message);
+    }
+
+    private void showEmptyFirestoreState() {
+        showErrorState(
+                "No Questions in Firestore Yet",
+                "Tap 'Upload 30 Questions' below to populate your Firestore 'questions' collection, " +
+                        "or import firestore/sample_questions.json in Firebase Console."
+        );
+        btnSeedQuestions.setVisibility(View.VISIBLE);
+    }
+
+    private void seedSampleQuestionsToFirestore() {
+        if (isSeeding) {
+            return;
+        }
+        if (!FirebaseHelper.isNetworkAvailable(this)) {
+            Toast.makeText(this, R.string.no_internet_error, Toast.LENGTH_LONG).show();
+            return;
+        }
+        isSeeding = true;
+        btnSeedQuestions.setEnabled(false);
+        tvSeedBtnText.setText("Uploading…");
+
+        QuestionBank.seedToFirestore(new FirebaseHelper.SimpleCallback() {
+            @Override
+            public void onSuccess() {
+                isSeeding = false;
+                btnSeedQuestions.setEnabled(true);
+                tvSeedBtnText.setText(R.string.btn_seed_questions);
+                Toast.makeText(QuizActivity.this,
+                        "30 vocabulary questions uploaded to Firestore!", Toast.LENGTH_LONG).show();
+                loadQuestionsFromFirestore();
+            }
+
+            @Override
+            public void onFailure(String errorMessage) {
+                isSeeding = false;
+                btnSeedQuestions.setEnabled(true);
+                tvSeedBtnText.setText(R.string.btn_seed_questions);
+                new MaterialAlertDialogBuilder(QuizActivity.this)
+                        .setTitle("Upload Blocked by Firestore Rules")
+                        .setMessage(errorMessage +
+                                "\n\nTip: To allow one-time seeding from the app, temporarily change " +
+                                "'allow write: if false;' under /questions/{questionId} in Firebase Console " +
+                                "to 'allow write: if request.auth != null;', upload, then set it back to false.")
+                        .setPositiveButton("OK", null)
+                        .show();
+            }
+        });
     }
 
     @Override
@@ -444,6 +596,7 @@ public class QuizActivity extends AppCompatActivity {
         outState.putInt(STATE_WRONG, wrongAnswers);
         outState.putInt(STATE_SCORE, score);
         outState.putInt(STATE_SELECTED, selectedOptionIndex);
+        outState.putBoolean(STATE_ANSWER_CHECKED, answerChecked);
         outState.putStringArrayList(STATE_WRONG_WORDS, wronglyAnsweredWords);
     }
 
@@ -461,6 +614,7 @@ public class QuizActivity extends AppCompatActivity {
         wrongAnswers = savedInstanceState.getInt(STATE_WRONG, 0);
         score = savedInstanceState.getInt(STATE_SCORE, 0);
         selectedOptionIndex = savedInstanceState.getInt(STATE_SELECTED, -1);
+        answerChecked = savedInstanceState.getBoolean(STATE_ANSWER_CHECKED, false);
         ArrayList<String> savedWrongWords = savedInstanceState.getStringArrayList(STATE_WRONG_WORDS);
         wronglyAnsweredWords = savedWrongWords != null ? savedWrongWords : new ArrayList<>();
 

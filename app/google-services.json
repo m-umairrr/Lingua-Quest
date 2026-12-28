@@ -1,0 +1,39 @@
+{
+    "project_info":  {
+                         "project_number":  "1055135507159",
+                         "project_id":  "lingua-quest-43feb",
+                         "storage_bucket":  "lingua-quest-43feb.firebasestorage.app"
+                     },
+    "client":  [
+                   {
+                       "client_info":  {
+                                           "mobilesdk_app_id":  "1:1055135507159:android:4a489016b348aaee834692",
+                                           "android_client_info":  {
+                                                                       "package_name":  "com.umair.linguaquest"
+                                                                   }
+                                       },
+                       "oauth_client":  [
+                                            {
+                                                "client_id":  "1055135507159-f9l8jtr01m4qer2lm6vf7l3k6m9rklfu.apps.googleusercontent.com",
+                                                "client_type":  3
+                                            }
+                                        ],
+                       "api_key":  [
+                                       {
+                                           "current_key":  "AIzaSyBBDqZ4-uID8J9KrlgNv1Fa76rAJ4mW0rc"
+                                       }
+                                   ],
+                       "services":  {
+                                        "appinvite_service":  {
+                                                                  "other_platform_oauth_client":  [
+                                                                                                      {
+                                                                                                          "client_id":  "1055135507159-f9l8jtr01m4qer2lm6vf7l3k6m9rklfu.apps.googleusercontent.com",
+                                                                                                          "client_type":  3
+                                                                                                      }
+                                                                                                  ]
+                                                              }
+                                    }
+                   }
+               ],
+    "configuration_version":  "1"
+}

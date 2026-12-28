@@ -1,10 +1,12 @@
 package com.umair.linguaquest;
 
+import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -155,9 +157,31 @@ public class ResultActivity extends AppCompatActivity {
         tvTotalCount.setText(String.valueOf(total));
         tvCorrectCount.setText(String.valueOf(correct));
         tvWrongCount.setText(String.valueOf(wrong));
-        tvResultPercentage.setText(pct + "%");
         tvResultScoreRatio.setText(score + " / " + total);
+
+        // Dynamic indicator color based on score tier
+        int ringColorRes;
+        if (pct >= 80) {
+            ringColorRes = R.color.success_green;
+        } else if (pct >= 60) {
+            ringColorRes = R.color.accent_cyan;
+        } else if (pct >= 40) {
+            ringColorRes = R.color.warning_amber;
+        } else {
+            ringColorRes = R.color.error_red;
+        }
+        scoreCircleProgress.setIndicatorColor(ContextCompat.getColor(this, ringColorRes));
         scoreCircleProgress.setProgressCompat(pct, true);
+
+        // Smooth animated percentage count-up
+        ValueAnimator animator = ValueAnimator.ofInt(0, pct);
+        animator.setDuration(850);
+        animator.setInterpolator(new DecelerateInterpolator());
+        animator.addUpdateListener(anim -> {
+            int animatedValue = (int) anim.getAnimatedValue();
+            tvResultPercentage.setText(animatedValue + "%");
+        });
+        animator.start();
 
         tvPerformanceMessage.setText(getPerformanceMessage(pct));
 
@@ -194,10 +218,10 @@ public class ResultActivity extends AppCompatActivity {
     }
 
     private String getPerformanceMessage(int percentage) {
-        if (percentage >= 90) return "Outstanding Vocabulary Master!";
-        if (percentage >= 80) return "Excellent Job! Keep Shining!";
-        if (percentage >= 60) return "Great Effort! Almost There!";
-        if (percentage >= 40) return "Good Try! Review & Retry!";
+        if (percentage >= 90) return "Grade A+  •  Outstanding Vocabulary Master!";
+        if (percentage >= 80) return "Grade A  •  Excellent Job! Keep Shining!";
+        if (percentage >= 60) return "Grade B  •  Great Effort! Almost There!";
+        if (percentage >= 40) return "Grade C  •  Good Try! Review & Retry!";
         return "Keep Practicing! Every Word Counts!";
     }
 
